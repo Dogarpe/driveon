@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101820">
+    <title>DRIVEON | Gestão de jornadas</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <header class="topo">
+        <div>
+            <h1>DVG <span>DRIVEON</span></h1>
+            <p>Gestão em movimento</p>
+        </div>
+        <div class="status">VERSÃO 0.2</div>
+    </header>
+
+    <main class="container">
+        <section class="boas-vindas">
+            <h2>Controle sua operação.</h2>
+            <p>Registre seus ganhos, acompanhe seus custos e entenda seus resultados.</p>
+        </section>
+
+        <section class="dashboard" aria-label="Resumo geral da operação">
+            <article class="card">
+                <p>Faturamento geral</p>
+                <h2 id="faturamento">R$ 0,00</h2>
+            </article>
+            <article class="card">
+                <p>Despesas gerais</p>
+                <h2 id="despesas">R$ 0,00</h2>
+            </article>
+            <article class="card destaque">
+                <p>Resultado operacional</p>
+                <h2 id="lucro">R$ 0,00</h2>
+            </article>
+            <article class="card">
+                <p>Quilometragem geral</p>
+                <h2 id="quilometragem">0 km</h2>
+            </article>
+        </section>
+
+        <section class="formulario">
+            <h2>Registrar jornada</h2>
+            <form id="formulario">
+                <label for="data">Data</label>
+                <input type="date" id="data" required>
+
+                <label for="plataforma">Plataforma</label>
+                <select id="plataforma" required>
+                    <option value="Uber">Uber</option>
+                    <option value="99">99</option>
+                    <option value="Particular">Particular</option>
+                    <option value="Outros">Outros</option>
+                </select>
+
+                <label for="ganhos">Faturamento (R$)</label>
+                <input type="number" id="ganhos" min="0" step="0.01" placeholder="Ex.: 450.00" required>
+
+                <div class="campos-duplos">
+                    <div>
+                        <label for="combustivel">Combustível (R$)</label>
+                        <input type="number" id="combustivel" min="0" step="0.01" value="0">
+                    </div>
+                    <div>
+                        <label for="alimentacao">Alimentação (R$)</label>
+                        <input type="number" id="alimentacao" min="0" step="0.01" value="0">
+                    </div>
+                    <div>
+                        <label for="pedagio">Pedágio (R$)</label>
+                        <input type="number" id="pedagio" min="0" step="0.01" value="0">
+                    </div>
+                    <div>
+                        <label for="outros">Outras despesas (R$)</label>
+                        <input type="number" id="outros" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+
+                <div class="campos-duplos">
+                    <div>
+                        <label for="kmInicial">KM inicial</label>
+                        <input type="number" id="kmInicial" min="0" step="0.1" placeholder="Ex.: 50000" required>
+                    </div>
+                    <div>
+                        <label for="kmFinal">KM final</label>
+                        <input type="number" id="kmFinal" min="0" step="0.1" placeholder="Ex.: 50180" required>
+                    </div>
+                </div>
+
+                <button type="submit">Salvar jornada</button>
+            </form>
+            <p id="mensagem" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="filtros">
+            <div class="secao-cabecalho">
+                <div>
+                    <h2>Filtrar jornadas</h2>
+                    <p>Os filtros afetam o histórico, o relatório e a análise de desempenho.</p>
+                </div>
+                <button type="button" class="botao-secundario" id="limparFiltros">Limpar filtros</button>
+            </div>
+
+            <div class="grupo-filtros">
+                <div>
+                    <label for="dataInicial">Data inicial</label>
+                    <input type="date" id="dataInicial">
+                </div>
+                <div>
+                    <label for="dataFinal">Data final</label>
+                    <input type="date" id="dataFinal">
+                </div>
+                <div>
+                    <label for="filtroPlataforma">Plataforma</label>
+                    <select id="filtroPlataforma">
+                        <option value="todas">Todas</option>
+                        <option value="Uber">Uber</option>
+                        <option value="99">99</option>
+                        <option value="Particular">Particular</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="relatorio">
+            <h2>Relatório do período</h2>
+            <article class="card-relatorio">
+                <h3>Faturamento total</h3>
+                <p id="relatorioFaturamento">R$ 0,00</p>
+            </article>
+            <article class="card-relatorio">
+                <h3>Despesas totais</h3>
+                <p id="relatorioDespesas">R$ 0,00</p>
+            </article>
+            <article class="card-relatorio">
+                <h3>Resultado após despesas</h3>
+                <p id="relatorioLucro">R$ 0,00</p>
+            </article>
+            <article class="card-relatorio">
+                <h3>Quilometragem total</h3>
+                <p id="relatorioQuilometragem">0 km</p>
+            </article>
+            <article class="card-relatorio">
+                <h3>Quantidade de jornadas</h3>
+                <p id="relatorioJornadas">0</p>
+            </article>
+        </section>
+
+        <section class="analise">
+            <h2>Análise de desempenho</h2>
+            <p class="texto-apoio">Indicadores calculados com base nas jornadas que correspondem aos filtros selecionados.</p>
+
+            <div class="grade-analise">
+                <article class="card-analise">
+                    <h3>Resultado médio por jornada</h3>
+                    <p id="mediaLucroJornada">R$ 0,00</p>
+                </article>
+                <article class="card-analise">
+                    <h3>Faturamento médio por dia trabalhado</h3>
+                    <p id="mediaFaturamentoDia">R$ 0,00</p>
+                </article>
+                <article class="card-analise">
+                    <h3>Custo por quilômetro</h3>
+                    <p id="custoPorKm">R$ 0,00</p>
+                </article>
+                <article class="card-analise">
+                    <h3>Resultado por quilômetro</h3>
+                    <p id="lucroPorKm">R$ 0,00</p>
+                </article>
+            </div>
+
+            <div class="tabela-plataformas">
+                <h3>Desempenho por plataforma</h3>
+                <div class="tabela-rolagem">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Plataforma</th>
+                                <th>Jornadas</th>
+                                <th>Faturamento</th>
+                                <th>Despesas</th>
+                                <th>Resultado</th>
+                                <th>Margem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaPlataformas">
+                            <tr><td colspan="6" class="tabela-vazia">Nenhuma jornada no período.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <p class="nota-calculo">A média diária considera somente os dias com pelo menos uma jornada registrada. Custo e resultado por km são calculados sobre a quilometragem total informada.</p>
+        </section>
+
+        <section class="historico">
+            <h2>Histórico de jornadas</h2>
+            <div id="listaJornadas">
+                <p class="estado-vazio">Nenhuma jornada registrada.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>DVG DIGITAL © 2026 — DRIVEON</p>
+    </footer>
+</body>
+</html>
